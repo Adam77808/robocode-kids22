@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 RoboCode Kids 2 - Mission Espace !</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cosmic-dark: #0f0c29;
+            --cosmic-mid: #302b63;
+            --cosmic-light: #24243e;
+            --star-yellow: #ffd93d;
+            --rocket-red: #ff6b6b;
+            --alien-green: #6bcb77;
+            --planet-blue: #4d96ff;
+            --nebula-pink: #ff6eb4;
+            --moon-gray: #c4c4c4;
+            --white: #ffffff;
+            --shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, var(--cosmic-dark) 0%, var(--cosmic-mid) 50%, var(--cosmic-light) 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--white);
+        }
+
+        /* Stars background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .shooting-star {
+            position: absolute;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, white, transparent);
+            animation: shoot 3s infinite linear;
+            opacity: 0;
+        }
+
+        @keyframes shoot {
+            0% { transform: translateX(-100px) translateY(0); opacity: 0; }
+            10% { opacity: 1; }
+            30% { transform: translateX(calc(100vw + 100px)) translateY(300px); opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        /* Header */
+        header {
+            background: rgba(15, 12, 41, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: relative;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 2px solid rgba(255,217,61,0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--rocket-red), var(--nebula-pink));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            animation: float 3s infinite ease-in-out;
+            box-shadow: 0 0 20px rgba(255,107,107,0.5);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .logo h1 {
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, var(--star-yellow), var(--nebula-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo h1 span {
+            font-size: 0.9rem;
+            display: block;
+            background: linear-gradient(135deg, var(--planet-blue), var(--alien-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .score-display {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .score-badge {
+            background: linear-gradient(135deg, var(--star-yellow), var(--rocket-red));
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--cosmic-dark);
+            box-shadow: 0 0 15px rgba(255,217,61,0.4);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Main menu */
+        .main-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .menu-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(255,255,255,0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 30px rgba(255,217,61,0.2);
+        }
+
+        .menu-card.sequence::before { background: linear-gradient(90deg, var(--planet-blue), var(--alien-green)); }
+        .menu-card.memory::before { background: linear-gradient(90deg, var(--nebula-pink), var(--rocket-red)); }
+        .menu-card.puzzle::before { background: linear-gradient(90deg, var(--star-yellow), var(--rocket-red)); }
+        .menu-card.drawing::before { background: linear-gradient(90deg, var(--alien-green), var(--planet-blue)); }
+        .menu-card.race::before { background: linear-gradient(90deg, var(--rocket-red), var(--nebula-pink)); }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .menu-card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .menu-card p {
+            color: rgba(255,255,255,0.7);
+            font-family: 'Comic Neue', cursive;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .difficulty {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            margin-top: 1rem;
+            padding: 0.25rem 0.75rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .star-icon { color: var(--star-yellow); }
+        .star-icon.empty { color: rgba(255,255,255,0.3); }
+
+        /* Game screens */
+        .game-screen {
+            display: none;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            padding: 2rem;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        .game-screen.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .game-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .game-title h2 {
+            font-size: 1.8rem;
+        }
+
+        .back-btn {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+
+        /* ========== SEQUENCE GAME (Simon) ========== */
+        .sequence-game-container {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .sequence-info {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem 2rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+        }
+
+        .sequence-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sequence-level {
+            font-size: 2rem;
+            color: var(--star-yellow);
+        }
+
+        .simon-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            max-width: 300px;
+            margin: 0 auto 2rem;
+        }
+
+        .simon-btn {
+            aspect-ratio: 1;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 2.5rem;
+            transition: all 0.15s;
+            opacity: 0.7;
+        }
+
+        .simon-btn:hover {
+            opacity: 0.9;
+        }
+
+        .simon-btn.active {
+            opacity: 1;
+            transform: scale(1.1);
+            box-shadow: 0 0 30px currentColor;
+        }
+
+        .simon-btn.red { background: var(--rocket-red); color: var(--rocket-red); }
+        .simon-btn.blue { background: var(--planet-blue); color: var(--planet-blue); }
+        .simon-btn.green { background: var(--alien-green); color: var(--alien-green); }
+        .simon-btn.yellow { background: var(--star-yellow); color: var(--star-yellow); }
+
+        .sequence-status {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            min-height: 2rem;
+        }
+
+        .start-sequence-btn {
+            background: linear-gradient(135deg, var(--alien-green), var(--planet-blue));
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .start-sequence-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(107,203,119,0.5);
+        }
+
+        /* ========== MEMORY GAME ========== */
+        .memory-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .memory-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .memory-stat {
+            background: rgba(255,255,255,0.1);
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .memory-stat span {
+            display: block;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .memory-stat strong {
+            font-size: 1.5rem;
+            color: var(--star-yellow);
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--cosmic-mid), var(--cosmic-light));
+            border: 3px solid rgba(255,255,255,0.2);
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            transform-style: preserve-3d;
+        }
+
+        .memory-card:hover {
+            border-color: var(--star-yellow);
+        }
+
+        .memory-card.flipped {
+            background: rgba(255,255,255,0.15);
+            transform: rotateY(180deg);
+        }
+
+        .memory-card.matched {
+            background: rgba(107,203,119,0.3);
+            border-color: var(--alien-green);
+            cursor: default;
+        }
+
+        .memory-card .card-front {
+            font-size: 1.5rem;
+        }
+
+        .memory-card .card-back {
+            display: none;
+        }
+
+        .memory-card.flipped .card-front,
+        .memory-card.matched .card-front {
+            display: none;
+        }
+
+        .memory-card.flipped .card-back,
+        .memory-card.matched .card-back {
+            display: block;
+            transform: rotateY(180deg);
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, var(--nebula-pink), var(--rocket-red));
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .restart-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* ========== PUZZLE GAME ========== */
+        .puzzle-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .puzzle-mission {
+            background: rgba(255,217,61,0.1);
+            border: 2px solid rgba(255,217,61,0.3);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .puzzle-mission h3 {
+            color: var(--star-yellow);
+            margin-bottom: 0.5rem;
+        }
+
+        .puzzle-workspace {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 600px) {
+            .puzzle-workspace {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .puzzle-blocks {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 1rem;
+            min-height: 300px;
+        }
+
+        .puzzle-blocks h4 {
+            margin-bottom: 1rem;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+
+        .available-blocks {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .code-block {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            cursor: grab;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .code-block:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: var(--star-yellow);
+        }
+
+        .code-block.dragging {
+            opacity: 0.5;
+        }
+
+        .code-block.move { border-left: 4px solid var(--planet-blue); }
+        .code-block.turn { border-left: 4px solid var(--alien-green); }
+        .code-block.loop { border-left: 4px solid var(--nebula-pink); }
+        .code-block.condition { border-left: 4px solid var(--star-yellow); }
+
+        .puzzle-solution {
+            background: rgba(107,203,119,0.1);
+            border: 2px dashed rgba(107,203,119,0.3);
+            border-radius: 16px;
+            padding: 1rem;
+            min-height: 300px;
+        }
+
+        .puzzle-solution h4 {
+            margin-bottom: 1rem;
+            color: var(--alien-green);
+            font-size: 0.9rem;
+        }
+
+        .solution-zone {
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .solution-zone.drag-over {
+            background: rgba(107,203,119,0.1);
+        }
+
+        .solution-zone .code-block {
+            position: relative;
+        }
+
+        .solution-zone .code-block .remove-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--rocket-red);
+            border: none;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .puzzle-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .puzzle-btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .puzzle-btn.run {
+            background: linear-gradient(135deg, var(--alien-green), var(--planet-blue));
+            color: white;
+        }
+
+        .puzzle-btn.reset {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .puzzle-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* ========== DRAWING GAME ========== */
+        .drawing-container {
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 800px) {
+            .drawing-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .drawing-canvas-wrapper {
+            background: rgba(255,255,255,0.05);
+            padding: 1.5rem;
+            border-radius: 20px;
+        }
+
+        .drawing-grid {
+            display: grid;
+            gap: 2px;
+            background: rgba(255,255,255,0.1);
+            padding: 4px;
+            border-radius: 12px;
+            aspect-ratio: 1;
+        }
+
+        .drawing-cell {
+            background: rgba(15, 12, 41, 0.8);
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .drawing-cell.traced {
+            background: var(--star-yellow);
+            box-shadow: 0 0 10px rgba(255,217,61,0.5);
+        }
+
+        .drawing-cell.robot {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .drawing-controls {
+            background: rgba(255,255,255,0.05);
+            padding: 1.5rem;
+            border-radius: 20px;
+        }
+
+        .drawing-controls h4 {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .drawing-commands {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .draw-cmd-btn {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            padding: 0.75rem;
+            border-radius: 10px;
+            color: white;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .draw-cmd-btn:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: var(--star-yellow);
+        }
+
+        .draw-cmd-btn.active {
+            background: var(--star-yellow);
+            color: var(--cosmic-dark);
+            border-color: var(--star-yellow);
+        }
+
+        .drawing-program {
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            padding: 1rem;
+            min-height: 100px;
+            margin-bottom: 1rem;
+        }
+
+        .drawing-program h5 {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 0.5rem;
+        }
+
+        .program-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+        }
+
+        .program-item {
+            background: rgba(255,255,255,0.1);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .drawing-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .draw-action-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .draw-action-btn.play {
+            background: linear-gradient(135deg, var(--alien-green), var(--planet-blue));
+            color: white;
+        }
+
+        .draw-action-btn.clear {
+            background: linear-gradient(135deg, var(--rocket-red), var(--nebula-pink));
+            color: white;
+        }
+
+        .draw-action-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* ========== RACE GAME ========== */
+        .race-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .race-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .race-timer {
+            background: rgba(255,107,107,0.2);
+            border: 2px solid var(--rocket-red);
+            padding: 0.5rem 1.5rem;
+            border-radius: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--rocket-red);
+        }
+
+        .race-level-info {
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+        }
+
+        .race-track-wrapper {
+            background: rgba(0,0,0,0.3);
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+        }
+
+        .race-track {
+            display: grid;
+            gap: 3px;
+            background: rgba(255,255,255,0.1);
+            padding: 4px;
+            border-radius: 12px;
+        }
+
+        .race-cell {
+            aspect-ratio: 1;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .race-cell.empty { background: rgba(255,255,255,0.05); }
+        .race-cell.wall { background: var(--cosmic-mid); }
+        .race-cell.start { background: rgba(107,203,119,0.3); }
+        .race-cell.finish { background: rgba(255,217,61,0.3); }
+        .race-cell.path { background: rgba(77,150,255,0.2); }
+
+        .race-controls {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 700px) {
+            .race-controls {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .race-direction-pad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            max-width: 180px;
+        }
+
+        .race-dir-btn {
+            aspect-ratio: 1;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.2s;
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+
+        .race-dir-btn.arrow {
+            background: linear-gradient(135deg, var(--planet-blue), var(--alien-green));
+        }
+
+        .race-dir-btn.arrow:hover {
+            transform: scale(1.1);
+        }
+
+        .race-dir-btn.empty {
+            background: transparent;
+            cursor: default;
+        }
+
+        .race-program {
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            padding: 1rem;
+            min-width: 200px;
+        }
+
+        .race-program h5 {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 0.5rem;
+        }
+
+        .race-commands {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            min-height: 60px;
+        }
+
+        .race-cmd {
+            background: rgba(255,255,255,0.1);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .race-action-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .race-action-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .race-action-btn.go {
+            background: linear-gradient(135deg, var(--alien-green), var(--planet-blue));
+            color: white;
+        }
+
+        .race-action-btn.reset {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .race-action-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Feedback modal */
+        .feedback-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .feedback-modal.active {
+            display: flex;
+        }
+
+        .feedback-content {
+            background: linear-gradient(135deg, var(--cosmic-mid), var(--cosmic-light));
+            border: 2px solid rgba(255,255,255,0.2);
+            padding: 3rem;
+            border-radius: 24px;
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            animation: popIn 0.3s ease-out;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .feedback-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feedback-content h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--star-yellow);
+        }
+
+        .feedback-content p {
+            color: rgba(255,255,255,0.8);
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feedback-btn {
+            background: linear-gradient(135deg, var(--alien-green), var(--planet-blue));
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .feedback-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container { padding: 1rem; }
+            .menu-card { padding: 1.5rem; }
+            .simon-grid { max-width: 250px; }
+            .memory-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Stars background -->
+    <div class="stars" id="starsContainer"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <div class="logo-icon">🚀</div>
+            <h1>RoboCode Kids 2<span>Mission Espace</span></h1>
+        </div>
+        <div class="score-display">
+            <div class="score-badge">⭐ <span id="totalScore">0</span> points</div>
+        </div>
+    </header>
+
+    <!-- Main container -->
+    <div class="container">
+        <!-- Menu principal -->
+        <div id="mainMenu" class="main-menu">
+            <div class="menu-card sequence" onclick="startGame('sequence')">
+                <div class="card-icon">🎵</div>
+                <h2>Simon Spatial</h2>
+                <p>Mémorise et répète la séquence de couleurs de plus en plus longue !</p>
+                <div class="difficulty">
+                    <span class="star-icon">⭐</span>
+                    <span class="star-icon">⭐</span>
+                    <span class="star-icon empty">⭐</span>
+                </div>
+            </div>
+
+            <div class="menu-card memory" onclick="startGame('memory')">
+                <div class="card-icon">🧠</div>
+                <h2>Memory Cosmique</h2>
+                <p>Retrouve les paires de commandes cachées dans les cartes !</p>
+                <div class="difficulty">
+                    <span class="star-icon">⭐</span>
+                    <span class="star-icon empty">⭐</span>
+                    <span class="star-icon empty">⭐</span>
+                </div>
+            </div>
+
+            <div class="menu-card puzzle" onclick="startGame('puzzle')">
+                <div class="card-icon">🧩</div>
+                <h2>Puzzle de Code</h2>
+                <p>Remets les blocs de code dans le bon ordre pour accomplir la mission !</p>
+                <div class="difficulty">
+                    <span class="star-icon">⭐</span>
+                    <span class="star-icon">⭐</span>
+                    <span class="star-icon">⭐</span>
+                </div>
+            </div>
+
+            <div class="menu-card drawing" onclick="startGame('drawing')">
+                <div class="card-icon">🎨</div>
+                <h2>Dessine avec Robot</h2>
+                <p>Programme le robot pour qu'il dessine des formes dans l'espace !</p>
+                <div class="difficulty">
+                    <span class="star-icon">⭐</span>
+                    <span class="star-icon">⭐</span>
+                    <span class="star-icon empty">⭐</span>
+                </div>
+            </div>
+
+            <div class="menu-card race" onclick="startGame('race')">
+                <div class="card-icon">🏎️</div>
+                <h2>Course Galactique</h2>
+                <p>Programme le chemin le plus rapide pour gagner la course spatiale !</p>
+                <div class="difficulty">
+                    <span class="star-icon">⭐</span>
+                    <span class="star-icon">⭐</span>
+                    <span class="star-icon">⭐</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEQUENCE GAME (Simon) -->
+        <div id="sequenceScreen" class="game-screen">
+            <div class="game-header">
+                <div class="game-title">
+                    <span style="font-size: 2.5rem;">🎵</span>
+                    <h2>Simon Spatial</h2>
+                </div>
+                <button class="back-btn" onclick="backToMenu()">← Retour</button>
+            </div>
+            <div class="sequence-game-container">
+                <div class="sequence-info">
+                    <h3>Niveau</h3>
+                    <div class="sequence-level" id="simonLevel">1</div>
+                </div>
+                <div class="simon-grid">
+                    <button class="simon-btn red" data-color="red" onclick="simonPlayerClick('red')">🔴</button>
+                    <button class="simon-btn blue" data-color="blue" onclick="simonPlayerClick('blue')">🔵</button>
+                    <button class="simon-btn green" data-color="green" onclick="simonPlayerClick('green')">🟢</button>
+                    <button class="simon-btn yellow" data-color="yellow" onclick="simonPlayerClick('yellow')">🟡</button>
+                </div>
+                <div class="sequence-status" id="simonStatus">Clique sur Jouer pour commencer !</div>
+                <button class="start-sequence-btn" id="simonStartBtn" onclick="startSimon()">▶️ Jouer</button>
+            </div>
+        </div>
+
+        <!-- MEMORY GAME -->
+        <div id="memoryScreen" class="game-screen">
+            <div class="game-header">
+                <div class="game-title">
+                    <span style="font-size: 2.5rem;">🧠</span>
+                    <h2>Memory Cosmique</h2>
+                </div>
+                <button class="back-btn" onclick="backToMenu()">← Retour</button>
+            </div>
+            <div class="memory-container">
+                <div class="memory-info">
+                    <div class="memory-stat">
+                        <span>Coups</span>
+                        <strong id="memoryMoves">0</strong>
+                    </div>
+                    <div class="memory-stat">
+                        <span>Paires trouvées</span>
+                        <strong id="memoryPairs">0 / 6</strong>
+                    </div>
+                </div>
+                <div class="memory-grid" id="memoryGrid"></div>
+                <button class="restart-btn" onclick="initMemory()">🔄 Nouvelle partie</button>
+            </div>
+        </div>
+
+        <!-- PUZZLE GAME -->
+        <div id="puzzleScreen" class="game-screen">
+            <div class="game-header">
+                <div class="game-title">
+                    <span style="font-size: 2.5rem;">🧩</span>
+                    <h2>Puzzle de Code</h2>
+                </div>
+                <button class="back-btn" onclick="backToMenu()">← Retour</button>
+            </div>
+            <div class="puzzle-container">
+                <div class="puzzle-mission" id="puzzleMission">
+                    <h3>🎯 Mission</h3>
+                    <p id="puzzleMissionText">Fais avancer le robot de 3 cases vers la droite</p>
+                </div>
+                <div class="puzzle-workspace">
+                    <div class="puzzle-blocks">
+                        <h4>📦 Blocs disponibles</h4>
+                        <div class="available-blocks" id="availableBlocks"></div>
+                    </div>
+                    <div class="puzzle-solution">
+                        <h4>📝 Ton programme</h4>
+                        <div class="solution-zone" id="solutionZone"></div>
+                    </div>
+                </div>
+                <div class="puzzle-controls">
+                    <button class="puzzle-btn run" onclick="checkPuzzle()">✓ Vérifier</button>
+                    <button class="puzzle-btn reset" onclick="resetPuzzle()">🔄 Recommencer</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DRAWING GAME -->
+        <div id="drawingScreen" class="game-screen">
+            <div class="game-header">
+                <div class="game-title">
+                    <span style="font-size: 2.5rem;">🎨</span>
+                    <h2>Dessine avec Robot</h2>
+                </div>
+                <button class="back-btn" onclick="backToMenu()">← Retour</button>
+            </div>
+            <div class="drawing-container">
+                <div class="drawing-canvas-wrapper">
+                    <div class="drawing-grid" id="drawingGrid"></div>
+                </div>
+                <div class="drawing-controls">
+                    <h4>🎮 Commandes</h4>
+                    <div class="drawing-commands">
+                        <button class="draw-cmd-btn" onclick="addDrawCommand('up')">⬆️ Avancer (haut)</button>
+                        <button class="draw-cmd-btn" onclick="addDrawCommand('down')">⬇️ Avancer (bas)</button>
+                        <button class="draw-cmd-btn" onclick="addDrawCommand('left')">⬅️ Avancer (gauche)</button>
+                        <button class="draw-cmd-btn" onclick="addDrawCommand('right')">➡️ Avancer (droite)</button>
+                    </div>
+                    <div class="drawing-program">
+                        <h5>📝 Mon dessin :</h5>
+                        <div class="program-list" id="drawingProgram"></div>
+                    </div>
+                    <div class="drawing-actions">
+                        <button class="draw-action-btn play" onclick="executeDrawing()">▶️ Dessiner</button>
+                        <button class="draw-action-btn clear" onclick="clearDrawing()">🗑️ Effacer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RACE GAME -->
+        <div id="raceScreen" class="game-screen">
+            <div class="game-header">
+                <div class="game-title">
+                    <span style="font-size: 2.5rem;">🏎️</span>
+                    <h2>Course Galactique</h2>
+                </div>
+                <button class="back-btn" onclick="backToMenu()">← Retour</button>
+            </div>
+            <div class="race-container">
+                <div class="race-info">
+                    <div class="race-level-info">
+                        <span id="raceLevelText">Niveau 1</span>
+                    </div>
+                    <div class="race-timer">🏆 Record : <span id="bestMoves">-</span> coups</div>
+                </div>
+                <div class="race-track-wrapper">
+                    <div class="race-track" id="raceTrack"></div>
+                </div>
+                <div class="race-controls">
+                    <div class="race-direction-pad">
+                        <div class="race-dir-btn empty"></div>
+                        <button class="race-dir-btn arrow" onclick="addRaceCommand('up')">⬆️</button>
+                        <div class="race-dir-btn empty"></div>
+                        <button class="race-dir-btn arrow" onclick="addRaceCommand('left')">⬅️</button>
+                        <div class="race-dir-btn empty"></div>
+                        <button class="race-dir-btn arrow" onclick="addRaceCommand('right')">➡️</button>
+                        <div class="race-dir-btn empty"></div>
+                        <button class="race-dir-btn arrow" onclick="addRaceCommand('down')">⬇️</button>
+                        <div class="race-dir-btn empty"></div>
+                    </div>
+                    <div class="race-program">
+                        <h5>📝 Ton programme :</h5>
+                        <div class="race-commands" id="raceCommands"></div>
+                    </div>
+                    <div class="race-action-btns">
+                        <button class="race-action-btn go" onclick="executeRace()">🚀 Go !</button>
+                        <button class="race-action-btn reset" onclick="resetRace()">🔄 Effacer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div class="feedback-modal" id="feedbackModal">
+        <div class="feedback-content">
+            <div class="feedback-icon" id="feedbackIcon">🎉</div>
+            <h3 id="feedbackTitle">Bravo !</h3>
+            <p id="feedbackText">Tu as réussi !</p>
+            <button class="feedback-btn" id="feedbackBtn" onclick="closeFeedback()">Continuer</button>
+        </div>
+    </div>
+
+    <script>
+        // ========== GLOBAL STATE ==========
+        let totalScore = 0;
+        let currentGame = null;
+
+        // Generate stars
+        function generateStars() {
+            const container = document.getElementById('starsContainer');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(star);
+            }
+            // Add shooting stars
+            for (let i = 0; i < 3; i++) {
+                const shooting = document.createElement('div');
+                shooting.className = 'shooting-star';
+                shooting.style.top = Math.random() * 50 + '%';
+                shooting.style.animationDelay = Math.random() * 5 + i * 4 + 's';
+                container.appendChild(shooting);
+            }
+        }
+
+        // Start game
+        function startGame(game) {
+            currentGame = game;
+            document.getElementById('mainMenu').style.display = 'none';
+            
+            switch(game) {
+                case 'sequence':
+                    document.getElementById('sequenceScreen').classList.add('active');
+                    resetSimon();
+                    break;
+                case 'memory':
+                    document.getElementById('memoryScreen').classList.add('active');
+                    initMemory();
+                    break;
+                case 'puzzle':
+                    document.getElementById('puzzleScreen').classList.add('active');
+                    initPuzzle();
+                    break;
+                case 'drawing':
+                    document.getElementById('drawingScreen').classList.add('active');
+                    initDrawing();
+                    break;
+                case 'race':
+                    document.getElementById('raceScreen').classList.add('active');
+                    initRace();
+                    break;
+            }
+        }
+
+        // Back to menu
+        function backToMenu() {
+            document.querySelectorAll('.game-screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById('mainMenu').style.display = 'grid';
+            currentGame = null;
+        }
+
+        // Update score
+        function updateScore(points) {
+            totalScore += points;
+            document.getElementById('totalScore').textContent = totalScore;
+        }
+
+        // Show feedback
+        function showFeedback(success, title, text, callback) {
+            const modal = document.getElementById('feedbackModal');
+            document.getElementById('feedbackIcon').textContent = success ? '🎉' : '😅';
+            document.getElementById('feedbackTitle').textContent = title;
+            document.getElementById('feedbackText').textContent = text;
+            document.getElementById('feedbackBtn').onclick = () => {
+                modal.classList.remove('active');
+                if (callback) callback();
+            };
+            modal.classList.add('active');
+        }
+
+        function closeFeedback() {
+            document.getElementById('feedbackModal').classList.remove('active');
+        }
+
+        // ========== SIMON GAME ==========
+        let simonSequence = [];
+        let simonPlayerSequence = [];
+        let simonLevel = 1;
+        let simonPlaying = false;
+        let simonCanClick = false;
+
+        function resetSimon() {
+            simonSequence = [];
+            simonPlayerSequence = [];
+            simonLevel = 1;
+            simonPlaying = false;
+            simonCanClick = false;
+            document.getElementById('simonLevel').textContent = '1';
+            document.getElementById('simonStatus').textContent = 'Clique sur Jouer pour commencer !';
+            document.getElementById('simonStartBtn').style.display = 'inline-block';
+        }
+
+        function startSimon() {
+            document.getElementById('simonStartBtn').style.display = 'none';
+            simonSequence = [];
+            simonPlayerSequence = [];
+            simonLevel = 1;
+            addToSimonSequence();
+        }
+
+        function addToSimonSequence() {
+            const colors = ['red', 'blue', 'green', 'yellow'];
+            simonSequence.push(colors[Math.floor(Math.random() * 4)]);
+            document.getElementById('simonLevel').textContent = simonLevel;
+            document.getElementById('simonStatus').textContent = '👀 Regarde bien...';
+            simonCanClick = false;
+            playSimonSequence();
+        }
+
+        async function playSimonSequence() {
+            simonPlaying = true;
+            await sleep(500);
+            
+            for (const color of simonSequence) {
+                await flashButton(color);
+                await sleep(300);
+            }
+            
+            simonPlaying = false;
+            simonCanClick = true;
+            simonPlayerSequence = [];
+            document.getElementById('simonStatus').textContent = '🎮 À toi de jouer !';
+        }
+
+        function flashButton(color) {
+            return new Promise(resolve => {
+                const btn = document.querySelector(`.simon-btn.${color}`);
+                btn.classList.add('active');
+                setTimeout(() => {
+                    btn.classList.remove('active');
+                    resolve();
+                }, 400);
+            });
+        }
+
+        function simonPlayerClick(color) {
+            if (!simonCanClick || simonPlaying) return;
+            
+            flashButton(color);
+            simonPlayerSequence.push(color);
+            
+            const index = simonPlayerSequence.length - 1;
+            
+            if (simonPlayerSequence[index] !== simonSequence[index]) {
+                // Wrong!
+                simonCanClick = false;
+                updateScore(simonLevel * 5);
+                showFeedback(false, 'Oups !', `Tu as atteint le niveau ${simonLevel} ! (+${simonLevel * 5} points)`, resetSimon);
+                return;
+            }
+            
+            if (simonPlayerSequence.length === simonSequence.length) {
+                // Correct sequence!
+                simonCanClick = false;
+                simonLevel++;
+                document.getElementById('simonStatus').textContent = '✨ Bravo ! Niveau suivant...';
+                
+                if (simonLevel > 10) {
+                    updateScore(100);
+                    showFeedback(true, 'Champion ! 🏆', 'Tu as terminé les 10 niveaux ! (+100 points)', resetSimon);
+                } else {
+                    setTimeout(addToSimonSequence, 1000);
+                }
+            }
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        // ========== MEMORY GAME ==========
+        const memoryIcons = ['⬆️', '⬇️', '⬅️', '➡️', '🔄', '🔁'];
+        let memoryCards = [];
+        let memoryFlipped = [];
+        let memoryMatched = 0;
+        let memoryMoves = 0;
+        let memoryLocked = false;
+
+        function initMemory() {
+            memoryCards = [...memoryIcons, ...memoryIcons];
+            shuffleArray(memoryCards);
+            memoryFlipped = [];
+            memoryMatched = 0;
+            memoryMoves = 0;
+            memoryLocked = false;
+            
+            document.getElementById('memoryMoves').textContent = '0';
+            document.getElementById('memoryPairs').textContent = '0 / 6';
+            
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+            
+            memoryCards.forEach((icon, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.innerHTML = `
+                    <span class="card-front">❓</span>
+                    <span class="card-back">${icon}</span>
+                `;
+                card.onclick = () => flipCard(index, card);
+                grid.appendChild(card);
+            });
+        }
+
+        function flipCard(index, cardElement) {
+            if (memoryLocked) return;
+            if (memoryFlipped.length >= 2) return;
+            if (cardElement.classList.contains('flipped')) return;
+            if (cardElement.classList.contains('matched')) return;
+            
+            cardElement.classList.add('flipped');
+            memoryFlipped.push({ index, element: cardElement, icon: memoryCards[index] });
+            
+            if (memoryFlipped.length === 2) {
+                memoryMoves++;
+                document.getElementById('memoryMoves').textContent = memoryMoves;
+                
+                if (memoryFlipped[0].icon === memoryFlipped[1].icon) {
+                    // Match!
+                    memoryFlipped[0].element.classList.add('matched');
+                    memoryFlipped[1].element.classList.add('matched');
+                    memoryMatched++;
+                    document.getElementById('memoryPairs').textContent = `${memoryMatched} / 6`;
+                    memoryFlipped = [];
+                    
+                    if (memoryMatched === 6) {
+                        const bonus = Math.max(0, 50 - memoryMoves);
+                        updateScore(20 + bonus);
+                        setTimeout(() => {
+                            showFeedback(true, 'Gagné ! 🎉', `Tu as trouvé toutes les paires en ${memoryMoves} coups ! (+${20 + bonus} points)`, initMemory);
+                        }, 500);
+                    }
+                } else {
+                    // No match
+                    memoryLocked = true;
+                    setTimeout(() => {
+                        memoryFlipped[0].element.classList.remove('flipped');
+                        memoryFlipped[1].element.classList.remove('flipped');
+                        memoryFlipped = [];
+                        memoryLocked = false;
+                    }, 800);
+                }
+            }
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        // ========== PUZZLE GAME ==========
+        let puzzleLevel = 0;
+        const puzzleLevels = [
+            {
+                mission: "Fais avancer le robot de 3 cases vers la droite",
+                blocks: [
+                    { id: 1, text: "➡️ Avancer droite", type: "move" },
+                    { id: 2, text: "➡️ Avancer droite", type: "move" },
+                    { id: 3, text: "➡️ Avancer droite", type: "move" },
+                    { id: 4, text: "⬆️ Avancer haut", type: "move" },
+                ],
+                solution: [1, 2, 3]
+            },
+            {
+                mission: "Répète 2 fois : avancer puis tourner",
+                blocks: [
+                    { id: 1, text: "🔁 Répéter 2 fois", type: "loop" },
+                    { id: 2, text: "➡️ Avancer", type: "move" },
+                    { id: 3, text: "🔄 Tourner", type: "turn" },
+                    { id: 4, text: "🔚 Fin répéter", type: "loop" },
+                ],
+                solution: [1, 2, 3, 4]
+            },
+            {
+                mission: "Si mur devant, tourne. Sinon, avance.",
+                blocks: [
+                    { id: 1, text: "❓ Si mur devant", type: "condition" },
+                    { id: 2, text: "🔄 Alors : Tourner", type: "turn" },
+                    { id: 3, text: "➡️ Sinon : Avancer", type: "move" },
+                    { id: 4, text: "🔚 Fin si", type: "condition" },
+                ],
+                solution: [1, 2, 3, 4]
+            }
+        ];
+        let puzzleSolution = [];
+
+        function initPuzzle() {
+            const level = puzzleLevels[puzzleLevel];
+            document.getElementById('puzzleMissionText').textContent = level.mission;
+            
+            const blocksContainer = document.getElementById('availableBlocks');
+            blocksContainer.innerHTML = '';
+            
+            const shuffledBlocks = [...level.blocks];
+            shuffleArray(shuffledBlocks);
+            
+            shuffledBlocks.forEach(block => {
+                const div = document.createElement('div');
+                div.className = `code-block ${block.type}`;
+                div.textContent = block.text;
+                div.draggable = true;
+                div.dataset.id = block.id;
+                
+                div.ondragstart = (e) => {
+                    e.dataTransfer.setData('text/plain', block.id);
+                    div.classList.add('dragging');
+                };
+                div.ondragend = () => div.classList.remove('dragging');
+                div.onclick = () => addBlockToSolution(block);
+                
+                blocksContainer.appendChild(div);
+            });
+            
+            puzzleSolution = [];
+            renderPuzzleSolution();
+        }
+
+        function addBlockToSolution(block) {
+            if (puzzleSolution.find(b => b.id === block.id)) return;
+            puzzleSolution.push(block);
+            renderPuzzleSolution();
+        }
+
+        function removeFromSolution(index) {
+            puzzleSolution.splice(index, 1);
+            renderPuzzleSolution();
+        }
+
+        function renderPuzzleSolution() {
+            const zone = document.getElementById('solutionZone');
+            zone.innerHTML = '';
+            
+            puzzleSolution.forEach((block, index) => {
+                const div = document.createElement('div');
+                div.className = `code-block ${block.type}`;
+                div.innerHTML = `${block.text} <button class="remove-btn" onclick="removeFromSolution(${index})">×</button>`;
+                zone.appendChild(div);
+            });
+        }
+
+        function checkPuzzle() {
+            const level = puzzleLevels[puzzleLevel];
+            const playerSolution = puzzleSolution.map(b => b.id);
+            const correct = JSON.stringify(playerSolution) === JSON.stringify(level.solution);
+            
+            if (correct) {
+                updateScore(25);
+                puzzleLevel++;
+                if (puzzleLevel < puzzleLevels.length) {
+                    showFeedback(true, 'Parfait ! 🧩', 'Tu as résolu le puzzle ! (+25 points)', initPuzzle);
+                } else {
+                    showFeedback(true, 'Champion ! 🏆', 'Tu as terminé tous les puzzles ! (+25 points)', () => {
+                        puzzleLevel = 0;
+                        initPuzzle();
+                    });
+                }
+            } else {
+                showFeedback(false, 'Pas tout à fait...', 'Vérifie l\'ordre des blocs et réessaie !', null);
+            }
+        }
+
+        function resetPuzzle() {
+            puzzleSolution = [];
+            renderPuzzleSolution();
+        }
+
+        // ========== DRAWING GAME ==========
+        const DRAW_SIZE = 10;
+        let drawPos = { x: 4, y: 4 };
+        let drawCommands = [];
+        let drawnCells = new Set();
+
+        function initDrawing() {
+            drawPos = { x: 4, y: 4 };
+            drawCommands = [];
+            drawnCells = new Set();
+            drawnCells.add('4,4');
+            
+            const grid = document.getElementById('drawingGrid');
+            grid.style.gridTemplateColumns = `repeat(${DRAW_SIZE}, 1fr)`;
+            grid.innerHTML = '';
+            
+            for (let y = 0; y < DRAW_SIZE; y++) {
+                for (let x = 0; x < DRAW_SIZE; x++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'drawing-cell';
+                    cell.id = `draw-${x}-${y}`;
+                    if (x === 4 && y === 4) {
+                        cell.classList.add('traced', 'robot');
+                        cell.textContent = '🤖';
+                    }
+                    grid.appendChild(cell);
+                }
+            }
+            
+            document.getElementById('drawingProgram').innerHTML = '';
+        }
+
+        function addDrawCommand(dir) {
+            drawCommands.push(dir);
+            const arrows = { up: '⬆️', down: '⬇️', left: '⬅️', right: '➡️' };
+            
+            const programDiv = document.getElementById('drawingProgram');
+            const item = document.createElement('span');
+            item.className = 'program-item';
+            item.textContent = arrows[dir];
+            programDiv.appendChild(item);
+        }
+
+        async function executeDrawing() {
+            // Reset
+            drawPos = { x: 4, y: 4 };
+            drawnCells = new Set();
+            drawnCells.add('4,4');
+            
+            // Clear all cells
+            document.querySelectorAll('.drawing-cell').forEach(cell => {
+                cell.classList.remove('traced', 'robot');
+                cell.textContent = '';
+            });
+            
+            // Mark start
+            document.getElementById('draw-4-4').classList.add('traced', 'robot');
+            document.getElementById('draw-4-4').textContent = '🤖';
+            
+            await sleep(300);
+            
+            for (const cmd of drawCommands) {
+                // Remove robot from current cell
+                const currentCell = document.getElementById(`draw-${drawPos.x}-${drawPos.y}`);
+                currentCell.classList.remove('robot');
+                currentCell.textContent = '';
+                
+                // Calculate new position
+                let newX = drawPos.x;
+                let newY = drawPos.y;
+                
+                switch(cmd) {
+                    case 'up': newY--; break;
+                    case 'down': newY++; break;
+                    case 'left': newX--; break;
+                    case 'right': newX++; break;
+                }
+                
+                // Check bounds
+                if (newX >= 0 && newX < DRAW_SIZE && newY >= 0 && newY < DRAW_SIZE) {
+                    drawPos = { x: newX, y: newY };
+                    drawnCells.add(`${newX},${newY}`);
+                }
+                
+                // Update display
+                const newCell = document.getElementById(`draw-${drawPos.x}-${drawPos.y}`);
+                newCell.classList.add('traced', 'robot');
+                newCell.textContent = '🤖';
+                
+                await sleep(300);
+            }
+            
+            // Remove robot indicator at end
+            const finalCell = document.getElementById(`draw-${drawPos.x}-${drawPos.y}`);
+            finalCell.classList.remove('robot');
+            finalCell.textContent = '';
+            
+            // Award points based on cells drawn
+            if (drawnCells.size > 3) {
+                updateScore(drawnCells.size * 2);
+                showFeedback(true, 'Joli dessin ! 🎨', `Tu as dessiné ${drawnCells.size} cases ! (+${drawnCells.size * 2} points)`, null);
+            }
+        }
+
+        function clearDrawing() {
+            initDrawing();
+        }
+
+        // ========== RACE GAME ==========
+        let raceLevel = 0;
+        const raceLevels = [
+            {
+                grid: [
+                    ['.', '.', '.', '.', '.'],
+                    ['S', '.', '.', '.', 'F'],
+                    ['.', '.', '.', '.', '.'],
+                ],
+                start: { x: 0, y: 1 },
+                finish: { x: 4, y: 1 },
+                best: 4
+            },
+            {
+                grid: [
+                    ['S', '.', '.', '#', 'F'],
+                    ['.', '#', '.', '#', '.'],
+                    ['.', '.', '.', '.', '.'],
+                ],
+                start: { x: 0, y: 0 },
+                finish: { x: 4, y: 0 },
+                best: 8
+            },
+            {
+                grid: [
+                    ['S', '.', '#', '.', '.'],
+                    ['#', '.', '#', '.', '#'],
+                    ['.', '.', '.', '.', '.'],
+                    ['.', '#', '#', '#', '.'],
+                    ['.', '.', '.', '.', 'F'],
+                ],
+                start: { x: 0, y: 0 },
+                finish: { x: 4, y: 4 },
+                best: 8
+            }
+        ];
+        let racePos = { x: 0, y: 0 };
+        let raceCommands = [];
+
+        function initRace() {
+            const level = raceLevels[raceLevel];
+            racePos = { ...level.start };
+            raceCommands = [];
+            
+            document.getElementById('raceLevelText').textContent = `Niveau ${raceLevel + 1}`;
+            document.getElementById('bestMoves').textContent = level.best + ' coups';
+            document.getElementById('raceCommands').innerHTML = '';
+            
+            renderRaceTrack();
+        }
+
+        function renderRaceTrack() {
+            const level = raceLevels[raceLevel];
+            const track = document.getElementById('raceTrack');
+            track.style.gridTemplateColumns = `repeat(${level.grid[0].length}, 1fr)`;
+            track.innerHTML = '';
+            
+            for (let y = 0; y < level.grid.length; y++) {
+                for (let x = 0; x < level.grid[y].length; x++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'race-cell';
+                    cell.id = `race-${x}-${y}`;
+                    
+                    const val = level.grid[y][x];
+                    if (val === '#') cell.classList.add('wall');
+                    else if (val === 'S') cell.classList.add('start');
+                    else if (val === 'F') cell.classList.add('finish');
+                    else cell.classList.add('empty');
+                    
+                    if (x === racePos.x && y === racePos.y) {
+                        cell.textContent = '🚀';
+                    } else if (val === 'F') {
+                        cell.textContent = '🏁';
+                    }
+                    
+                    track.appendChild(cell);
+                }
+            }
+        }
+
+        function addRaceCommand(dir) {
+            raceCommands.push(dir);
+            const arrows = { up: '⬆️', down: '⬇️', left: '⬅️', right: '➡️' };
+            
+            const div = document.getElementById('raceCommands');
+            const span = document.createElement('span');
+            span.className = 'race-cmd';
+            span.textContent = arrows[dir];
+            div.appendChild(span);
+        }
+
+        function resetRace() {
+            raceCommands = [];
+            document.getElementById('raceCommands').innerHTML = '';
+            racePos = { ...raceLevels[raceLevel].start };
+            renderRaceTrack();
+        }
+
+        async function executeRace() {
+            const level = raceLevels[raceLevel];
+            racePos = { ...level.start };
+            renderRaceTrack();
+            
+            await sleep(300);
+            
+            for (const cmd of raceCommands) {
+                let newX = racePos.x;
+                let newY = racePos.y;
+                
+                switch(cmd) {
+                    case 'up': newY--; break;
+                    case 'down': newY++; break;
+                    case 'left': newX--; break;
+                    case 'right': newX++; break;
+                }
+                
+                // Check bounds and walls
+                if (newY >= 0 && newY < level.grid.length && 
+                    newX >= 0 && newX < level.grid[0].length &&
+                    level.grid[newY][newX] !== '#') {
+                    racePos = { x: newX, y: newY };
+                }
+                
+                renderRaceTrack();
+                await sleep(250);
+            }
+            
+            // Check win
+            if (racePos.x === level.finish.x && racePos.y === level.finish.y) {
+                const moves = raceCommands.length;
+                const bonus = moves <= level.best ? 20 : 10;
+                updateScore(bonus);
+                
+                raceLevel++;
+                if (raceLevel < raceLevels.length) {
+                    showFeedback(true, 'Arrivée ! 🏁', `Fini en ${moves} coups ! (+${bonus} points)`, initRace);
+                } else {
+                    showFeedback(true, 'Champion Galactique ! 🏆', 'Tu as terminé toutes les courses !', () => {
+                        raceLevel = 0;
+                        initRace();
+                    });
+                }
+            } else {
+                showFeedback(false, 'Pas encore...', 'Le vaisseau n\'est pas arrivé au drapeau. Réessaie !', null);
+            }
+        }
+
+        // ========== INIT ==========
+        window.onload = function() {
+            generateStars();
+        };
+    </script>
+</body>
+</html>
